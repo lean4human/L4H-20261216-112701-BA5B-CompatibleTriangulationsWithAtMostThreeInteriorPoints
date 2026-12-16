@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "f2babde119d2ebfee31a73cab77d5f13f9f9f96b9ef34f9ca787e015967ef9bf",
-      "source": {
-        "revision": "fb82b978f3494b27f58d4076f1626a36b7661ec8",
-        "path": "README.md",
-        "sha256": "f53f9c2a4e988794d8c416cd0cec86768b277a68fe81fb3740b8fbd73e4e743d",
-        "authors": [
-          "Oswin Aichholzer",
-          "Franz Aurenhammer",
-          "Ferran Hurtado",
-          "Hannes Krasser"
-        ],
-        "locator": "Problem 38, Partial and Related Results, at most three interior points",
-        "prior_credit": "The Open Problems Project credits Oswin Aichholzer, Franz Aurenhammer, Ferran Hurtado and Hannes Krasser with this result."
-      },
       "reading": {
         "en": {
           "statement": "Two planar sets in general position with equal sizes and equal hull sizes admit compatible triangulations if each has at most three points strictly inside its convex hull.",
@@ -38,7 +23,46 @@
           "title": "内部点至多为三个的兼容三角剖分",
           "value": "该结论允许凸包顶点数任意增大，只限制内部点数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The convex case has zero interior points. The upper endpoint three is included.",
+        "correspondence": {
+          "conclusion": "Some vertex permutation lets both convex hulls use the same family of labelled triangular faces.",
+          "correspondence": "After reindexing the second point set by a permutation, the two triangulations have the same vertex triples. A separating three cycle cannot be included as a face over other vertices.",
+          "definitions": "A mesh covers its region exactly with nondegenerate closed triangles. All labels occur. Triangles intersect exactly in the convex hull of their shared labels. A common family of triples therefore identifies every face. A supporting linear functional detects hull boundary points.",
+          "hypotheses": "Each set has at least three distinct points and no collinear triple. Triangulations cover the convex hull, use all input points and have no extra vertices. Compatibility means a vertex bijection matching triangular faces in both directions.",
+          "reviewer": "site-review-akW1HpciCuxm-0wHS2Nt8wix7W3syoEY0HUuHRnyYS8",
+          "scope": "The supporting functional counts exactly hull vertices in general position. Subtracting them from the total counts the interior.",
+          "source_statement": "Two planar sets in general position with equal sizes and equal hull sizes admit compatible triangulations if each has at most three points strictly inside its convex hull."
+        },
+        "dependencies": "Mathlib convex hull and finite cardinality. Theorem 1.2 of Bui records both ranges, used here only to check the attribution and endpoints.",
+        "domains": "Two finite sets in the real plane, indexed by the same finite type. The hull is two dimensional.",
+        "evidence": {
+          "audit_sha256": "ba965c52ddcd5fc9ddea1f4d80da0717e8ab5658fdc260e938d187b7059eef45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "136abb1fc518abe1c7b4acfe9142b0f7e5d7081fa6a8445324a944389af60e38"
+        },
+        "nonvacuity": "Any convex polygon with three generic interior points attains the bound.",
+        "preparer": "site-publication-fb82b978f3494b27f58d4076f1626a36b7661ec8",
+        "reviewer": "site-review-akW1HpciCuxm-0wHS2Nt8wix7W3syoEY0HUuHRnyYS8",
+        "source_sha256": "f53f9c2a4e988794d8c416cd0cec86768b277a68fe81fb3740b8fbd73e4e743d",
+        "target_digest": "f2babde119d2ebfee31a73cab77d5f13f9f9f96b9ef34f9ca787e015967ef9bf"
+      },
+      "source": {
+        "authors": [
+          "Oswin Aichholzer",
+          "Franz Aurenhammer",
+          "Ferran Hurtado",
+          "Hannes Krasser"
+        ],
+        "locator": "Problem 38, Partial and Related Results, at most three interior points",
+        "path": "README.md",
+        "prior_credit": "The Open Problems Project credits Oswin Aichholzer, Franz Aurenhammer, Ferran Hurtado and Hannes Krasser with this result.",
+        "revision": "fb82b978f3494b27f58d4076f1626a36b7661ec8",
+        "sha256": "f53f9c2a4e988794d8c416cd0cec86768b277a68fe81fb3740b8fbd73e4e743d"
+      },
+      "state": "ready",
+      "target_digest": "f2babde119d2ebfee31a73cab77d5f13f9f9f96b9ef34f9ca787e015967ef9bf"
     }
   }
 }
