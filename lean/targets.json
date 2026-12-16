@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-112701-BA5B-CompatibleTriangulationsWithAtMostThreeInteriorPoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "f2babde119d2ebfee31a73cab77d5f13f9f9f96b9ef34f9ca787e015967ef9bf",
+      "source": {
+        "revision": "fb82b978f3494b27f58d4076f1626a36b7661ec8",
+        "path": "README.md",
+        "sha256": "f53f9c2a4e988794d8c416cd0cec86768b277a68fe81fb3740b8fbd73e4e743d",
+        "authors": [
+          "Oswin Aichholzer",
+          "Franz Aurenhammer",
+          "Ferran Hurtado",
+          "Hannes Krasser"
+        ],
+        "locator": "Problem 38, Partial and Related Results, at most three interior points",
+        "prior_credit": "The Open Problems Project credits Oswin Aichholzer, Franz Aurenhammer, Ferran Hurtado and Hannes Krasser with this result."
+      },
+      "reading": {
+        "en": {
+          "statement": "Two planar sets in general position with equal sizes and equal hull sizes admit compatible triangulations if each has at most three points strictly inside its convex hull.",
+          "title": "Compatible triangulations with at most three interior points",
+          "value": "The number of hull vertices can grow without limit while the interior stays small."
+        },
+        "zh": {
+          "statement": "两组平面一般位置点的总点数相同，凸包顶点数也相同。若每组严格位于凸包内部的点至多有三个，则存在兼容三角剖分。",
+          "title": "内部点至多为三个的兼容三角剖分",
+          "value": "该结论允许凸包顶点数任意增大，只限制内部点数。"
+        }
+      }
+    }
+  }
 }
