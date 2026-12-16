@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With no interior points a convex fan already suffices.",
+      "clause": "inside",
+      "conclusion": "Equal hull and total counts make the two interior counts equal. Bui Theorem 1.2 states universality for at most three interior points, which permits choosing any cyclic hull matching and then forgetting that prescription.",
+      "definitions": "Subtracting boundary size from total size counts exactly the strict interior points.",
+      "dependencies": "The common labeled triangles cover each region and intersections equal the hulls of the shared labels.",
+      "hypotheses": "The two general position sets have equal total sizes and equal boundary counts.",
+      "nonvacuity": "A convex polygon with all labels on its boundary admits a triangulation by a fan from one corner.",
+      "quantifiers": "Both configurations are arbitrary under the interior count bound.",
+      "scope_and_credit": "The Open Problems Project credits Oswin Aichholzer, Franz Aurenhammer, Ferran Hurtado and Hannes Krasser with this result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no interior points a convex fan already suffices.",
+      "clause": "result",
+      "conclusion": "Equal hull and total counts make the two interior counts equal. Bui Theorem 1.2 states universality for at most three interior points, which permits choosing any cyclic hull matching and then forgetting that prescription.",
+      "definitions": "After choosing a cyclic hull correspondence one may forget it to get the free matching.",
+      "dependencies": "The common labeled triangles cover each region and intersections equal the hulls of the shared labels.",
+      "hypotheses": "The two general position sets have equal total sizes and equal boundary counts.",
+      "nonvacuity": "A convex polygon with all labels on its boundary admits a triangulation by a fan from one corner.",
+      "quantifiers": "Both configurations are arbitrary under the interior count bound.",
+      "scope_and_credit": "The Open Problems Project credits Oswin Aichholzer, Franz Aurenhammer, Ferran Hurtado and Hannes Krasser with this result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "136abb1fc518abe1c7b4acfe9142b0f7e5d7081fa6a8445324a944389af60e38",
+  "repository": "lean4human/L4H-20261216-112701-BA5B-CompatibleTriangulationsWithAtMostThreeInteriorPoints",
+  "reviewer_operation": "site-review-akW1HpciCuxm-0wHS2Nt8wix7W3syoEY0HUuHRnyYS8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equal hull and total counts make the two interior counts equal. Bui Theorem 1.2 states universality for at most three interior points, which permits choosing any cyclic hull matching and then forgetting that prescription.",
+  "source_digest": "f53f9c2a4e988794d8c416cd0cec86768b277a68fe81fb3740b8fbd73e4e743d",
+  "target_id": "proposition"
+}
