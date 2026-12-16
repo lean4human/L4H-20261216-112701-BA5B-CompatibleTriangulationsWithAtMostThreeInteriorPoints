@@ -1,0 +1,84 @@
+{
+  "clauses": [
+    {
+      "excerpt": "at most three interior points",
+      "id": "inside",
+      "lean_fragment": "n - (ctBoundary p).ncard ≤ 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "proved the conjecture",
+      "id": "result",
+      "lean_fragment": "∃ f : Fin n ≃ Fin n, ctCompatible p (q ∘ f)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-fb82b978f3494b27f58d4076f1626a36b7661ec8",
+  "reading": {
+    "en": {
+      "contribution": "The number of hull vertices can grow without limit while the interior stays small.",
+      "credit": "The Open Problems Project credits Oswin Aichholzer, Franz Aurenhammer, Ferran Hurtado and Hannes Krasser with this result.",
+      "motivation": "The case of convex position can be extended to sets with a few interior points.",
+      "statement": "Two planar sets in general position with equal sizes and equal hull sizes admit compatible triangulations if each has at most three points strictly inside its convex hull.",
+      "title": "Compatible triangulations with at most three interior points"
+    },
+    "zh": {
+      "contribution": "该结论允许凸包顶点数任意增大，只限制内部点数。",
+      "credit": "开放问题项目将这项结果归于 Oswin Aichholzer、Franz Aurenhammer、Ferran Hurtado 和 Hannes Krasser。",
+      "motivation": "凸位置的结论可以推广到含少量内部点的情形。",
+      "statement": "两组平面一般位置点的总点数相同，凸包顶点数也相同。若每组严格位于凸包内部的点至多有三个，则存在兼容三角剖分。",
+      "title": "内部点至多为三个的兼容三角剖分"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-112701-BA5B-CompatibleTriangulationsWithAtMostThreeInteriorPoints",
+  "review_scope": {
+    "boundary_cases": "The convex case has zero interior points. The upper endpoint three is included.",
+    "correspondence": {
+      "conclusion": "Some vertex permutation lets both convex hulls use the same family of labelled triangular faces.",
+      "correspondence": "After reindexing the second point set by a permutation, the two triangulations have the same vertex triples. A separating three cycle cannot be included as a face over other vertices.",
+      "definitions": "A mesh covers its region exactly with nondegenerate closed triangles. All labels occur. Triangles intersect exactly in the convex hull of their shared labels. A common family of triples therefore identifies every face. A supporting linear functional detects hull boundary points.",
+      "hypotheses": "Each set has at least three distinct points and no collinear triple. Triangulations cover the convex hull, use all input points and have no extra vertices. Compatibility means a vertex bijection matching triangular faces in both directions.",
+      "reviewer": "site-review-akW1HpciCuxm-0wHS2Nt8wix7W3syoEY0HUuHRnyYS8",
+      "scope": "The supporting functional counts exactly hull vertices in general position. Subtracting them from the total counts the interior.",
+      "source_statement": "Two planar sets in general position with equal sizes and equal hull sizes admit compatible triangulations if each has at most three points strictly inside its convex hull."
+    },
+    "dependencies": "Mathlib convex hull and finite cardinality. Theorem 1.2 of Bui records both ranges, used here only to check the attribution and endpoints.",
+    "domains": "Two finite sets in the real plane, indexed by the same finite type. The hull is two dimensional.",
+    "nonvacuity": "Any convex polygon with three generic interior points attains the bound.",
+    "preparer": "site-publication-fb82b978f3494b27f58d4076f1626a36b7661ec8",
+    "reviewer": "site-review-akW1HpciCuxm-0wHS2Nt8wix7W3syoEY0HUuHRnyYS8",
+    "source_sha256": "f53f9c2a4e988794d8c416cd0cec86768b277a68fe81fb3740b8fbd73e4e743d",
+    "target_digest": "f2babde119d2ebfee31a73cab77d5f13f9f9f96b9ef34f9ca787e015967ef9bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oswin Aichholzer",
+      "Franz Aurenhammer",
+      "Ferran Hurtado",
+      "Hannes Krasser"
+    ],
+    "locator": "Problem 38, Partial and Related Results, at most three interior points",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project credits Oswin Aichholzer, Franz Aurenhammer, Ferran Hurtado and Hannes Krasser with this result.",
+    "revision": "fb82b978f3494b27f58d4076f1626a36b7661ec8",
+    "sha256": "f53f9c2a4e988794d8c416cd0cec86768b277a68fe81fb3740b8fbd73e4e743d"
+  },
+  "source_digest": "f53f9c2a4e988794d8c416cd0cec86768b277a68fe81fb3740b8fbd73e4e743d",
+  "sources": {
+    "README.md": {
+      "sha256": "f53f9c2a4e988794d8c416cd0cec86768b277a68fe81fb3740b8fbd73e4e743d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Analysis.Convex.Hull\nimport Mathlib.Data.Set.Card\n\nabbrev CTPoint := ℝ × ℝ\n\ndef ctDet (a b c : CTPoint) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef ctArea {I : Type} (p : I → CTPoint) (S : Set I) : Set CTPoint :=\n  convexHull ℝ (p '' S)\n\ndef ctMesh {I : Type} (p : I → CTPoint) (R : Set CTPoint) (T : Set (Set I)) : Prop :=\n  Function.Injective p ∧\n  (∀ S ∈ T, ∃ a b c, S = {a,b,c} ∧ ctDet (p a) (p b) (p c) ≠ 0) ∧\n  (∀ i, ∃ S ∈ T, i ∈ S) ∧\n  (∀ x, x ∈ R ↔ ∃ S ∈ T, x ∈ ctArea p S) ∧\n  ∀ S ∈ T, ∀ U ∈ T, ctArea p S ∩ ctArea p U = ctArea p (S ∩ U)\n\ndef ctGeneral {I : Type} (p : I → CTPoint) : Prop :=\n  Function.Injective p ∧\n  ∀ i j k, i ≠ j → j ≠ k → k ≠ i → ctDet (p i) (p j) (p k) ≠ 0\n\ndef ctBoundary {I : Type} (p : I → CTPoint) : Set I :=\n  {i | ∃ u v : ℝ, (u ≠ 0 ∨ v ≠ 0) ∧\n    ∀ j, u * (p j).1 + v * (p j).2 ≤ u * (p i).1 + v * (p i).2}\n\ndef ctCompatible {I : Type} (p q : I → CTPoint) : Prop :=\n  ∃ T, ctMesh p (convexHull ℝ (Set.range p)) T ∧\n    ctMesh q (convexHull ℝ (Set.range q)) T\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p q : Fin n → CTPoint), 3 ≤ n →\n    ctGeneral p → ctGeneral q →\n    (ctBoundary p).ncard = (ctBoundary q).ncard →\n    n - (ctBoundary p).ncard ≤ 3 →\n    ∃ f : Fin n ≃ Fin n, ctCompatible p (q ∘ f)",
+    "state": "preparing",
+    "target_digest": "f2babde119d2ebfee31a73cab77d5f13f9f9f96b9ef34f9ca787e015967ef9bf"
+  },
+  "target_id": "proposition"
+}
